@@ -259,7 +259,7 @@ python -m adapt.evaluate --run-dir "$RUN_DIR" --state 3 --cached
 python -m adapt.evaluate --run-dir "$RUN_DIR" --state 3
 ```
 
-In `metrics.csv`, the main reported numbers correspond to `state=r03`, `split=eval`, `object=soft`, and `metric=auc`.
+In `metrics.csv`, the main reported numbers correspond to `state=r03`, `split=eval`, `object=soft`, `level=frame`, and `metric=auc`.
 
 ---
 
