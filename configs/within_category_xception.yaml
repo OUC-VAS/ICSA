@@ -1,0 +1,8 @@
+settings: xception.yaml
+output_root: outputs/xception_within_category
+
+# Each target uses the other five experts in the order shown.
+suites:
+  FR: [fomm, danet, facevid2vid, mcnet, sadtalker, wav2lip]
+  FS: [blendface, inswap, simswap, facedancer, e4s, mobileswap]
+  EFS: [DiT, rddm, StyleGANXL, VQGAN, StyleGAN3, ddim]

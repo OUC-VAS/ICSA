@@ -1,0 +1,11 @@
+settings: xception.yaml
+output_root: outputs/xception_cross_category
+
+# The six targets reuse experts trained in the indicated source suites.
+domain_suites:
+  StyleGANXL: EFS
+  DiT: EFS
+  e4s: FS
+  inswap: FS
+  fomm: FR
+  wav2lip: FR

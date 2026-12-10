@@ -1,0 +1,30 @@
+{
+  "dataset_name": "cross_category",
+  "protocol_type": "cross_category_leave_one_out",
+  "split_variant": "in_domain",
+  "target_domain": "StyleGANXL",
+  "source_domains": [
+    "DiT",
+    "e4s",
+    "inswap",
+    "fomm",
+    "wav2lip"
+  ],
+  "source_train_manifest": [
+    "protocols_json/within_category/source/DiT_ff.json#train",
+    "protocols_json/within_category/source/e4s_ff.json#train",
+    "protocols_json/within_category/source/inswap_ff.json#train",
+    "protocols_json/within_category/source/fomm_ff.json#train",
+    "protocols_json/within_category/source/wav2lip_ff.json#train"
+  ],
+  "source_val_manifest": [
+    "protocols_json/within_category/source/DiT_ff.json#val",
+    "protocols_json/within_category/source/e4s_ff.json#val",
+    "protocols_json/within_category/source/inswap_ff.json#val",
+    "protocols_json/within_category/source/fomm_ff.json#val",
+    "protocols_json/within_category/source/wav2lip_ff.json#val"
+  ],
+  "target_train_manifest": "protocols_json/within_category/target/StyleGANXL_ff.json#target",
+  "target_val_manifest": "protocols_json/within_category/target/StyleGANXL_ff.json#target",
+  "target_test_manifest": "protocols_json/within_category/target/StyleGANXL_ff.json#target"
+}

@@ -1,0 +1,82 @@
+# Shared by the within-category and cross-category experiments.
+source_models: source_models
+
+detector:
+  model_name: msfda_xception
+  backbone_name: xception
+  backbone_config: {mode: original, num_classes: 2, inc: 3, dropout: false}
+  proj_dim: 256
+  dropout: 0.0
+  loss_func: cross_entropy
+  mean: [0.5, 0.5, 0.5]
+  std: [0.5, 0.5, 0.5]
+
+train_source:
+  pretrained: pretrained/xception-b5690688.pth
+  dataset_json_folder: protocols_json/within_category/source
+  manualSeed: 3407
+  start_epoch: 0
+  nEpochs: 9  # Inclusive: epochs 0 through 9.
+  train_batchSize: 32
+  test_batchSize: 32
+  workers: 4
+  frame_num: {train: 16, test: 16}
+  resolution: 256
+  with_mask: false
+  with_landmark: false
+  use_data_augmentation: true
+  data_aug:
+    flip_prob: 0.5
+    rotate_prob: 0.0
+    rotate_limit: [-10, 10]
+    blur_prob: 0.5
+    blur_limit: [3, 7]
+    brightness_limit: [-0.1, 0.1]
+    contrast_limit: [-0.1, 0.1]
+    quality_lower: 40
+    quality_upper: 100
+  optimizer:
+    type: adam
+    adam: {lr: 0.0002, beta1: 0.9, beta2: 0.999, eps: 1.0e-8, weight_decay: 0.0005, amsgrad: false}
+  metric_scoring: auc
+  cudnn: true
+  source_eval_epoch_end_only: true
+
+adapt:
+  target_adaptation:
+    batch_size: 16
+    frame_num: 16
+
+  runtime:
+    seed: 3407
+    num_workers: 4
+    amp: false
+
+  cycle:
+    checkpoint_retention: final_only
+    rounds: 3
+    update_after_each_student: false
+    student_epochs: 1
+    weight_temperature: 0.2
+
+    self_distillation_views:
+      teacher: weak
+      student: strong
+    teacher_centering: true
+    teacher_temperature: 0.1
+    student_temperature: 0.1
+    teacher_momentum: 0.996
+    center_momentum: 0.9
+    lambda_self: 1
+    lambda_multi: 0.1
+    backbone_lr: 1.0e-05
+    neck_lr: 0.0001
+    head_lr: 0.0001
+    weight_decay: 5.0e-05
+    grad_clip: 1.0
+
+    freeze_head: true
+    freeze_bn: true
+    strict_external_consensus: false
+    log_interval: 50
+    gradient_batches: 0

@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Datasets, weights, and experiment outputs
+deepfakes_detection_datasets/
+pretrained/*.pth
+source_models/
+adapted_models/
+outputs/
+
+# OS artifacts
+.DS_Store
