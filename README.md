@@ -274,15 +274,13 @@ We would like to thank the contributors of [DF40](https://arxiv.org/abs/2406.134
 If you find this work helpful for your research, please consider starring ⭐ this repository and citing our paper:
 
 ```bibtex
-@misc{huang2026iterativecollaborativesourcefreeadaptation,
-      title={Iterative Collaborative Source-free Adaptation for Unseen Face Forgery Detection},
+@article{huang2026icsa,
+      title={Iterative Collaborative Source-free Adaptation for Unseen Face Forgery Detection}, 
       author={Hanqing Huang and Junlin Lai and Keji Song and Jiaran Zhou and Yanbo Fan and Yuezun Li},
-      year={2026},
-      eprint={2611.35425},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2611.35425}
+      journal={arXiv:2611.35425},
+      year={2026}
 }
+
 ```
 
 ---
